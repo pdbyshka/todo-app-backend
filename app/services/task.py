@@ -34,4 +34,6 @@ class TaskService:
 
     def delete_task(self, task_id: str) -> None:
         task = self.repo.get_by_id(task_id)
+        if task is None:
+            raise HTTPException(status_code=404, detail="Task not found")
         self.repo.delete(task)
