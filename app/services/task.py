@@ -37,3 +37,9 @@ class TaskService:
         if task is None:
             raise HTTPException(status_code=404, detail="Task not found")
         self.repo.delete(task)
+
+    def stats_by_completed(self) -> list[dict]:
+        return [
+            {"completed": completed, "count": count}
+            for completed, count in self.repo.stats_by_completed()
+        ]

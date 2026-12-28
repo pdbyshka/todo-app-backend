@@ -33,3 +33,12 @@ class TaskRepository:
     def delete(self, task: TaskORM) -> None:
         self.db.delete(task)
         self.db.commit()
+
+    def stats_by_completed(self):
+        from sqlalchemy import func
+
+        stmt = (
+            select(TaskORM.completed, func.count(TaskORM.id))
+            .group_by(TaskORM.completed)
+        )
+        return self.db.execute(stmt).all()
