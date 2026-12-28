@@ -9,7 +9,7 @@ router = APIRouter(prefix="/tasks", tags=["tasks"])
 
 
 @router.get("", response_model=list[TaskSchema])
-def read_tasks(db: Session = Depends(get_db)) -> list[TaskSchema]:
+async def read_tasks(db: Session = Depends(get_db)) -> list[TaskSchema]:
     return TaskService(db).list_tasks()
 
 
