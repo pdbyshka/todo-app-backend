@@ -1,6 +1,6 @@
 ﻿# Todo API
 
-FastAPI + PostgreSQL + SQLAlchemy 2.0 + Docker.
+FastAPI + PostgreSQL + PostgreSQL 14.0 + Docker.
 
 ## Архитектура
 
