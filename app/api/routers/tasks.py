@@ -28,3 +28,7 @@ def update_task(
 @router.delete("/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_task(task_id: str, db: Session = Depends(get_db)) -> None:
     TaskService(db).delete_task(task_id)
+
+@router.get("/stats/by-completed", response_model=list[dict])
+def stats_by_completed(db: Session = Depends(get_db)):
+    return TaskService(db).stats_by_completed()
